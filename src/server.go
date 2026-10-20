@@ -16,6 +16,8 @@ func NewHandler() http.Handler {
 	mux.HandleFunc("GET /sumber-daya/{id}", app.getSumberDaya)
 
 	mux.HandleFunc("POST /peminjaman", app.createPeminjaman)
+	mux.HandleFunc("GET /peminjaman", app.listPeminjaman)
+	mux.HandleFunc("GET /peminjaman/{id}", app.getPeminjaman)
 
 	return mux
 }

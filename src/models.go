@@ -37,3 +37,9 @@ type peminjamanInput struct {
 	SlotSelesai  *int    `json:"slot_selesai"`
 	Jumlah       *int    `json:"jumlah"`
 }
+
+type filterPeminjaman struct {
+	SumberDayaID *int
+	Tanggal      *string
+	Status       *string
+}

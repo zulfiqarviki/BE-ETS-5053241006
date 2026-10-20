@@ -82,3 +82,33 @@ func (s *Store) AddPeminjaman(p Peminjaman) (Peminjaman, error) {
 	s.peminjaman[p.ID] = p
 	return p, nil
 }
+
+// ---- Peminjaman (B3) ----
+
+func (s *Store) GetPeminjaman(id int) (Peminjaman, bool) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	p, ok := s.peminjaman[id]
+	return p, ok // struct dikembalikan sebagai salinan, bukan pointer ke data di map
+}
+
+// ListPeminjaman: filter yang nil dilewati; filter yang diberikan digabung (AND).
+func (s *Store) ListPeminjaman(f filterPeminjaman) []Peminjaman {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	out := make([]Peminjaman, 0) // make, bukan nil -> JSON "[]" saat tidak ada hasil
+	for _, id := range sortedKeys(s.peminjaman) {
+		p := s.peminjaman[id]
+		if f.SumberDayaID != nil && p.SumberDayaID != *f.SumberDayaID {
+			continue
+		}
+		if f.Tanggal != nil && p.Tanggal != *f.Tanggal {
+			continue
+		}
+		if f.Status != nil && p.Status != *f.Status {
+			continue
+		}
+		out = append(out, p)
+	}
+	return out
+}
