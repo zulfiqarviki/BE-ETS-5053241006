@@ -15,3 +15,25 @@ type sumberDayaInput struct {
 	Jenis *string `json:"jenis"`
 	Stok  *int    `json:"stok"`
 }
+
+// Peminjaman = satu sumber daya, satu tanggal, rentang slot, dan jumlah unit.
+type Peminjaman struct {
+	ID           int    `json:"id"`
+	SumberDayaID int    `json:"sumber_daya_id"`
+	Peminjam     string `json:"peminjam"`
+	Tanggal      string `json:"tanggal"` // format YYYY-MM-DD
+	SlotMulai    int    `json:"slot_mulai"`
+	SlotSelesai  int    `json:"slot_selesai"`
+	Jumlah       int    `json:"jumlah"`
+	Status       string `json:"status"` // persona B: selalu "aktif"
+}
+
+// Pointer lagi: semua enam field wajib ada, jadi "hilang" harus bisa dideteksi.
+type peminjamanInput struct {
+	SumberDayaID *int    `json:"sumber_daya_id"`
+	Peminjam     *string `json:"peminjam"`
+	Tanggal      *string `json:"tanggal"`
+	SlotMulai    *int    `json:"slot_mulai"`
+	SlotSelesai  *int    `json:"slot_selesai"`
+	Jumlah       *int    `json:"jumlah"`
+}

@@ -1,6 +1,7 @@
 package main
 
 import (
+	"net/http"
 	"sort"
 	"sync"
 )
@@ -9,15 +10,18 @@ import (
 type Store struct {
 	mu         sync.Mutex
 	sumberDaya map[int]SumberDaya
-	nextSDID   int // penghitung id: mulai 1, tidak pernah dipakai ulang
+	peminjaman map[int]Peminjaman
+	nextSDID   int
+	nextPMID   int
 }
 
 // NewStore: tiap pemanggilan menghasilkan store kosong baru
-// (syarat kontrak: NewHandler() selalu mulai dari kosong).
 func NewStore() *Store {
 	return &Store{
 		sumberDaya: make(map[int]SumberDaya),
+		peminjaman: make(map[int]Peminjaman),
 		nextSDID:   1,
+		nextPMID:   1,
 	}
 }
 
@@ -29,6 +33,8 @@ func sortedKeys[V any](m map[int]V) []int {
 	sort.Ints(keys)
 	return keys
 }
+
+// ---- Sumber daya (B1) ----
 
 func (s *Store) AddSumberDaya(sd SumberDaya) SumberDaya {
 	s.mu.Lock()
@@ -54,4 +60,25 @@ func (s *Store) GetSumberDaya(id int) (SumberDaya, bool) {
 	defer s.mu.Unlock()
 	sd, ok := s.sumberDaya[id]
 	return sd, ok
+}
+
+// ---- Peminjaman (B2) ----
+
+func (s *Store) AddPeminjaman(p Peminjaman) (Peminjaman, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	sd, ok := s.sumberDaya[p.SumberDayaID]
+	if !ok {
+		return Peminjaman{}, newError(http.StatusBadRequest, "sumber_daya_id tidak ditemukan")
+	}
+	if p.Jumlah > sd.Stok {
+		return Peminjaman{}, newError(http.StatusBadRequest, "jumlah melebihi stok sumber daya")
+	}
+
+
+	p.ID = s.nextPMID
+	s.nextPMID++
+	s.peminjaman[p.ID] = p
+	return p, nil
 }
