@@ -15,14 +15,14 @@ Alasan memilih satu mutex:
 
 ## 4. Bug atau kendala (minimal dua)
 ### Bug 1
-- Gejala:
-- Cara menemukan:
-- Penyebab dan solusi:
+- Gejala: syntax curl tidak bisa dijalankan
+- Cara menemukan: bertanya kepada AI
+- Penyebab dan solusi: ada char "~" di akhir syntax karena paste sehingga tidak bisa dijalankan, solusinya dihapus
 
 ### Bug 2
-- Gejala:
-- Cara menemukan:
-- Penyebab dan solusi:
+- Gejala: output `curl -i localhost:8080/peminjaman` tidak sesuai 
+- Cara menemukan: saat testing API
+- Penyebab dan solusi: masih ada server yang berjalan di background dan saya kill
 
 ## 5. Change request
-(Apa yang diminta, bagian kode mana yang kamu ubah, dan satu keputusan desain yang kamu ambil.)
+merubah maksud dari endpoint `DELETE /peminjaman/{id}`
