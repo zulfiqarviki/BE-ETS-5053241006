@@ -11,8 +11,7 @@ Saya memakai satu `sync.Mutex` untuk seluruh `Store`, bukan satu mutex per sumbe
 
 Alasan memilih satu mutex:
 1. Kuota persona B dihitung per orang per hari, lintas sumber daya. Orang yang sama bisa meminjam proyektor lalu kabel HDMI. Mutex per sumber daya tidak melindungi pemeriksaan kuota ini, sehingga dua request bersamaan dari orang yang sama bisa lolos dan melewati kuota 2.
-2. Kontrak mewajibkan pemeriksaan (bentrok/kuota) dan penyimpanan terjadi dalam satu kunci. Satu mutex membuat aturan itu paling sederhana dan paling sulit salah.
-3. Skala datanya kecil dan semuanya di memori, jadi kehilangan paralelisme tidak terasa. `RWMutex` saya anggap belum perlu karena menambah kerumitan tanpa manfaat nyata di skala ini.
+2. Kontrak mewajibkan pemeriksaan (bentrok/kuota) dan penyimpanan terjsadi dalam satu kunci. Satu mutex membuat aturan itu paling sederhana dan paling sulit salah.
 
 ## 4. Bug atau kendala (minimal dua)
 ### Bug 1

@@ -4,12 +4,12 @@ Catat setiap penggunaan AI yang menghasilkan kode. Jika tidak memakai AI sama se
 
 Log yang jujur tidak mengurangi nilai, sebanyak apa pun AI dipakai. Yang mengurangi nilai adalah log yang tidak sesuai dengan kode, atau isi log yang tidak bisa dijelaskan.
 
-## (Nama fitur atau fungsi, misalnya: Deteksi bentrok slot, B5)
-- Prompt: (ringkas, apa yang kamu minta)
-- Dipakai: (bagian kode yang kamu ambil, misalnya nama fungsi dan file)
-- Diubah: (apa yang kamu ubah atau perbaiki dari hasil AI, dan kenapa)
+## (menjawab PROSES.md)
+- Prompt: jawab dulu pertanyaan nomor 2 dan 3 pada file PROSES.md.
+- Dipakai: rangkuman dari jawaban AI
+- Diubah: tidak ada perbaikan atau perubahan, saya langsung mengambil potongan jawaban (dirangkum)
 
 ## (Entri berikutnya)
-- Prompt:
-- Dipakai:
-- Diubah:
+- Prompt: bantu saya menyelesaikan mulai dari checkpoint 1 terlebih dahulu tetapi mulai dari B1 terlebih dahulu
+- Dipakai: hasil commit "B1 selesai" (models.go, response.go, validation.go, dsb.) beserta curl untuk test API
+- Diubah: -
