@@ -1,7 +1,7 @@
 # PROSES
 
 ## 1. Persona dan masalahnya
-(2-3 kalimat dengan kata-katamu sendiri: siapa pengguna persona kamu, masalah apa yang diselesaikan fitur khasnya.)
+Mahasiswa yang meminjam alat kampus. Persona akan membatasi jumlah atau kuota serta watu peminjaman alat dari kampus oleh mahasiswa serta melihat sisa kuota tiap setelah terjadi peminjaman.
 
 ## 2. Rancangan struktur data
 (Tulis struct dan slice/map apa yang kamu simpan, dan kenapa dipilih begitu. Rancang ini sebelum menulis kode, lalu catat kalau berubah di tengah jalan.)
